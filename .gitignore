@@ -1,0 +1,25 @@
+# 강의 폴더
+**/강의/
+
+# 개인정보 / 시크릿
+**/.env
+**/.env.*
+macmini-deploy/access.json
+봇 관리 문서.md
+
+# 제외 폴더
+마케팅트루먼쇼 에이전트/
+지식베이스/
+
+# 머신별 설정 (Bash 권한에 로컬 경로 포함)
+**/.claude/settings.json
+
+# 입출력 데이터
+**/output/
+**/input/
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
