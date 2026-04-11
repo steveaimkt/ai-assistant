@@ -9,6 +9,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
 
 TMUX="/opt/homebrew/bin/tmux"
 ENV_DIR="$HOME/.claude/channels/discord"
+BRAIN_DIR="$HOME/Desktop/클로드 채널/마케팅트루먼쇼 에이전트"
 
 SESSION1="claude-assistant"
 SESSION2="claude-marketing"
@@ -44,8 +45,8 @@ if $TMUX has-session -t "$SESSION1" 2>/dev/null; then
   $TMUX kill-session -t "$SESSION1"
 fi
 
-$TMUX new-session -d -s "$SESSION1"
-$TMUX send-keys -t "$SESSION1" "DISCORD_BOT_TOKEN=$TOKEN1 claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'" Enter
+$TMUX new-session -d -s "$SESSION1" -c "$BRAIN_DIR"
+$TMUX send-keys -t "$SESSION1" "cd \"$BRAIN_DIR\" && DISCORD_BOT_TOKEN=$TOKEN1 claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'" Enter
 
 echo "  tmux 세션 '$SESSION1' 시작됨"
 
@@ -61,8 +62,8 @@ if $TMUX has-session -t "$SESSION2" 2>/dev/null; then
   $TMUX kill-session -t "$SESSION2"
 fi
 
-$TMUX new-session -d -s "$SESSION2"
-$TMUX send-keys -t "$SESSION2" "DISCORD_BOT_TOKEN=$TOKEN2 claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'" Enter
+$TMUX new-session -d -s "$SESSION2" -c "$BRAIN_DIR"
+$TMUX send-keys -t "$SESSION2" "cd \"$BRAIN_DIR\" && DISCORD_BOT_TOKEN=$TOKEN2 claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'" Enter
 
 echo "  tmux 세션 '$SESSION2' 시작됨"
 

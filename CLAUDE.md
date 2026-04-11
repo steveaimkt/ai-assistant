@@ -70,23 +70,24 @@ bash install.sh
 - **`--channels` 플래그**: 없으면 MCP 채널 알림이 비활성화되어 메시지 브릿지 작동 안 함
 - **플러그인 업데이트 시**: `claude plugin update`하면 커스텀 server.ts가 덮어씌워짐. 업데이트 후 반드시 `macmini-deploy/server.ts`를 다시 복사해야 함
 
-## 하위 에이전트
+## 통합 운영 두뇌
 
-### ai-비서/ — AI 업무 비서 에이전트
-매일 반복되는 업무 루틴(일정 확인, 이메일/슬랙 요약, CS 답변, 보고서)을 자동화.
-- MCP 연동: Gmail, Google Calendar, Slack, Notion, Discord
-- 스킬: `/start`, `/morning-routine`, `/report`, `/reply-cs`, `/schedule`, `/task-review`
-- 실행: `cd ai-비서 && claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'`
+### 마케팅트루먼쇼 에이전트/ — 통합 운영 두뇌 (두 봇 공유)
 
-### 지식베이스/ — 지식 베이스 & 채널 연동 에이전트
-사내 문서를 NotebookLM에 업로드하여 지식 베이스로 구축, 디스코드·슬랙에서 질의.
-- MCP 연동: NotebookLM, Slack, Notion, Discord
-- 스킬: `/start`, `/upload-docs`, `/ask-kb`, `/channel-setup`, `/notify`
-- 실행: `cd 지식베이스 && claude --dangerously-skip-permissions --channels 'plugin:discord@claude-plugins-official'`
+ClaudeAssistant 봇(내부)과 마케팅트루먼쇼 봇(외부)이 **공유하는 단일 두뇌**.
+업무 자동화 + 지식 베이스 + YouTube 분석 + 디스코드 운영을 한 곳에서 처리.
 
-### 연결 구조
-- ai-비서의 `/reply-cs`가 지식베이스의 NotebookLM을 참조하여 CS 답변 근거 검색
-- ai-비서의 `/morning-routine`에서 지식 베이스 업데이트 알림 확인
+- **MCP 연동**: Gmail, Google Calendar, Slack, Notion, NotebookLM, YouTube, Discord
+- **업무 스킬**: `/morning`, `/report`, `/cs`, `/schedule`, `/tasks`
+- **지식베이스 스킬**: `/ask`, `/upload`, `/sync`, `/notify`
+- **YouTube 스킬**: `/youtube-analytics`, `/youtube-comments`, `/youtube-insight`
+- **실행**: `bash dual-bot-launch.sh` — 두 봇 모두 이 디렉토리에서 시작 (토큰만 다름)
+
+봇 간 행동 차이는 채널 ID 기반:
+- 내부 채널 → `reply`로 직접 답변
+- 외부 채널 → `send_draft`로 관리자 승인 후 게시
+
+설정은 [마케팅트루먼쇼 에이전트/config/](마케팅트루먼쇼 에이전트/config/)의 `bots.json`, `channel-map.json`, `knowledge-sources.json` 참조.
 
 ## 스킬
 
